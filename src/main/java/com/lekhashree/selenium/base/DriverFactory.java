@@ -36,6 +36,8 @@ public final class DriverFactory {
             case "edge": {
                 EdgeOptions options = new EdgeOptions();
                 options.addArguments("--remote-allow-origins=*");
+                options.addArguments("--disable-dev-shm-usage");
+                options.addArguments("--disable-gpu");
                 if (headless) {
                     options.addArguments("--headless=new", "--window-size=1920,1080");
                 }
@@ -46,6 +48,8 @@ public final class DriverFactory {
             default: {
                 ChromeOptions options = new ChromeOptions();
                 options.addArguments("--remote-allow-origins=*");
+                options.addArguments("--disable-dev-shm-usage");
+                options.addArguments("--disable-gpu");
                 if (headless) {
                     options.addArguments("--headless=new", "--window-size=1920,1080");
                 }
