@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>App v2</title><style>body{font-family:Arial,sans-serif;max-width:480px;margin:50px auto}input,select,button{display:block;width:100%;margin:8px 0;padding:9px;box-sizing:border-box}</style></head>
+<body>
+<h2>Release 2.0 - Sign in (redesigned UI)</h2>
+<div class="auth-card">
+  <input type="text" id="username" name="username" placeholder="Username">
+  <button id="auth-submit" name="login" class="btn btn-primary btn-lg" type="submit">Log In</button>
+  <button id="auth-forgot" name="forgot" class="btn btn-link" type="button">Forgot password?</button>
+</div>
+<div id="msg" style="min-height:20px"></div>
+<script>document.querySelector('[name=login]').addEventListener('click', () => { document.getElementById('msg').innerText = 'Login clicked'; });</script>
+</body></html>

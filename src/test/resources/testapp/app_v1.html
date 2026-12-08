@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>App v1</title><style>body{font-family:Arial,sans-serif;max-width:480px;margin:50px auto}input,select,button{display:block;width:100%;margin:8px 0;padding:9px;box-sizing:border-box}</style></head>
+<body>
+<h2>Release 1.0 - Login</h2>
+<input type="text" id="username" name="username" placeholder="Username">
+<button id="loginBtn" name="login" class="btn btn-primary" data-testid="login-submit" type="submit">Login</button>
+<button id="forgotBtn" name="forgot" class="btn btn-link" type="button">Forgot password?</button>
+<div id="msg" style="min-height:20px"></div>
+<script>document.querySelector('[name=login]').addEventListener('click', () => { document.getElementById('msg').innerText = 'Login clicked'; });</script>
+</body></html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>ShopEasy</title><style>body{font-family:Arial,sans-serif;max-width:480px;margin:50px auto}input,select,button{display:block;width:100%;margin:8px 0;padding:9px;box-sizing:border-box}</style>
+<style>body{max-width:640px}.product-card{border:1px solid #bbb;padding:8px;margin:6px 0}.product-card button{width:auto}table{width:100%;border-collapse:collapse}td,th{border:1px solid #999;padding:5px}button{width:auto}</style></head>
+<body>
+<h2>ShopEasy</h2>
+
+<div id="loginView">
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button type="button" id="loginBtn">Login</button>
+  <div id="loginError" style="color:red;min-height:20px"></div>
+</div>
+
+<div id="homeView" style="display:none">
+  <input type="text" id="searchBox" placeholder="Search products">
+  <button type="button" id="searchBtn">Search</button>
+  <button type="button" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+  <div id="results"></div>
+</div>
+
+<div id="cartView" style="display:none">
+  <h3>Your Cart</h3>
+  <table id="cartTable"><thead><tr><th>Product</th><th>Price</th></tr></thead><tbody></tbody></table>
+  <p id="cartTotal"></p>
+  <button type="button" id="checkoutBtn">Checkout</button>
+</div>
+
+<div id="paymentView" style="display:none">
+  <h3>Payment</h3>
+  <select id="paymentMode"><option>UPI</option><option>Card</option></select>
+  <input type="text" id="cardNumber" placeholder="16-digit card number">
+  <button type="button" id="payBtn">Pay Now</button>
+  <div id="paymentError" style="color:red;min-height:20px"></div>
+</div>
+
+<div id="confirmView" style="display:none">
+  <h3 id="orderMsg">Order placed successfully</h3>
+  <p>Order ID: <span id="orderId"></span></p>
+</div>
+
+<script>
+  const products = [
+    { name: 'Laptop', price: 55000 }, { name: 'Mouse', price: 700 },
+    { name: 'Keyboard', price: 1500 }, { name: 'Headphones', price: 2500 }
+  ];
+  const cart = [];
+  const views = ['loginView','homeView','cartView','paymentView','confirmView'];
+  const show = id => views.forEach(v => document.getElementById(v).style.display = v === id ? 'block' : 'none');
+
+  function render(filter) {
+    const box = document.getElementById('results');
+    box.innerHTML = '';
+    products.filter(p => p.name.toLowerCase().includes((filter || '').toLowerCase())).forEach(p => {
+      const d = document.createElement('div');
+      d.className = 'product-card';
+      d.setAttribute('data-name', p.name);
+      d.innerHTML = '<span class="p-name">' + p.name + '</span> - Rs. <span class="p-price">' + p.price +
+                    '</span> <button type="button" class="add-to-cart">Add to Cart</button>';
+      d.querySelector('button').addEventListener('click', () => {
+        cart.push(p);
+        document.getElementById('cartCount').innerText = cart.length;
+      });
+      box.appendChild(d);
+    });
+  }
+
+  document.getElementById('loginBtn').addEventListener('click', () => {
+    const u = document.getElementById('username').value, p = document.getElementById('password').value;
+    if (u === 'student' && p === 'pass@123') { show('homeView'); render(''); }
+    else { document.getElementById('loginError').innerText = 'Invalid username or password'; }
+  });
+  document.getElementById('searchBtn').addEventListener('click', () => render(document.getElementById('searchBox').value));
+  document.getElementById('cartBtn').addEventListener('click', () => {
+    const body = document.querySelector('#cartTable tbody');
+    body.innerHTML = '';
+    let total = 0;
+    cart.forEach(p => { total += p.price; body.innerHTML += '<tr><td>' + p.name + '</td><td>' + p.price + '</td></tr>'; });
+    document.getElementById('cartTotal').innerText = 'Total: ' + total;
+    show('cartView');
+  });
+  document.getElementById('checkoutBtn').addEventListener('click', () => show('paymentView'));
+  document.getElementById('payBtn').addEventListener('click', () => {
+    const mode = document.getElementById('paymentMode').value;
+    const card = document.getElementById('cardNumber').value;
+    if (mode === 'Card' && !/^[0-9]{16}$/.test(card)) {
+      document.getElementById('paymentError').innerText = 'Invalid card number';
+      return;
+    }
+    document.getElementById('orderId').innerText = 'ORD' + Math.floor(1000 + Math.random() * 9000);
+    show('confirmView');
+  });
+</script>
+</body></html>

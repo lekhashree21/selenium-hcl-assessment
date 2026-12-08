@@ -1,0 +1,28 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Main suite: Q1-Q8 and Q10 on the default browser (Chrome). Run: mvn clean test -->
+<suite name="HCL-Style Selenium Assessment">
+  <listeners>
+    <listener class-name="com.lekhashree.selenium.listeners.SuiteListener"/>
+    <listener class-name="com.lekhashree.selenium.listeners.TestListener"/>
+  </listeners>
+  <test name="Q1 - Dynamic Locators"><classes><class name="com.lekhashree.selenium.q01_locators.DynamicLocatorTest"/></classes></test>
+  <test name="Q2 - Wait Mechanisms"><classes><class name="com.lekhashree.selenium.q02_waits.WaitMechanismTest"/></classes></test>
+  <test name="Q3 - Windows Frames Alerts"><classes><class name="com.lekhashree.selenium.q03_windows_frames_alerts.WindowFrameAlertTest"/></classes></test>
+  <test name="Q4 - Web Forms"><classes><class name="com.lekhashree.selenium.q04_forms.RegistrationFormTest"/></classes></test>
+  <test name="Q5 - Dynamic Web Tables"><classes><class name="com.lekhashree.selenium.q05_web_tables.WebTableTest"/></classes></test>
+  <test name="Q6 - TestNG Data Driven">
+    <classes>
+      <class name="com.lekhashree.selenium.q06_testng_datadriven.DataDrivenLoginTest"/>
+      <class name="com.lekhashree.selenium.q06_testng_datadriven.TestNgFeaturesTest"/>
+    </classes>
+  </test>
+  <test name="Q7 - Page Object Model"><classes><class name="com.lekhashree.selenium.q07_pom_framework.EndToEndPurchaseTest"/></classes></test>
+  <test name="Q8 - Failure Handling"><classes><class name="com.lekhashree.selenium.q08_failure_handling.FailureHandlingTest"/></classes></test>
+  <test name="Q10 - AI Automation">
+    <classes>
+      <class name="com.lekhashree.selenium.q10_ai_automation.SelfHealingTest"/>
+      <class name="com.lekhashree.selenium.q10_ai_automation.AdaptiveWaitTest"/>
+      <class name="com.lekhashree.selenium.q10_ai_automation.FailureAnalyzerTest"/>
+    </classes>
+  </test>
+</suite>

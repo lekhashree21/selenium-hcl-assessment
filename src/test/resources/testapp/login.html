@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>ShopEasy - Login</title><style>body{font-family:Arial,sans-serif;max-width:480px;margin:50px auto}input,select,button{display:block;width:100%;margin:8px 0;padding:9px;box-sizing:border-box}</style></head>
+<body>
+<h2>ShopEasy Login</h2>
+<input type="text" id="username" name="username" placeholder="Username">
+<input type="password" id="password" name="password" placeholder="Password">
+<!-- ID changes on every page load: login_btn_123, login_btn_456 ... -->
+<button type="button" class="btn btn-primary login-action" data-testid="login-submit">Login</button>
+<div id="msg" style="color:green;font-weight:bold;min-height:20px"></div>
+<script>
+  const btn = document.querySelector('.login-action');
+  btn.id = 'login_btn_' + Math.floor(100 + Math.random() * 900);
+  btn.addEventListener('click', () => { document.getElementById('msg').innerText = 'Login clicked successfully'; });
+</script>
+</body></html>

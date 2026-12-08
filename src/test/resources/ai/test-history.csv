@@ -1,0 +1,6 @@
+test,runs,failures,daysSinceLastFailure
+DataDrivenLoginTest.validateLoginWithMultipleDatasets,50,9,2
+WebTableTest.verifyTransactionStatus,50,1,40
+WaitMechanismTest.explicitWait,50,5,6
+DynamicLocatorTest.dynamicXPath,50,0,0
+WindowFrameAlertTest.handleWindowFrameAndAlert,50,7,1

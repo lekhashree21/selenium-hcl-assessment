@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Transactions</title><style>body{font-family:Arial,sans-serif;max-width:480px;margin:50px auto}input,select,button{display:block;width:100%;margin:8px 0;padding:9px;box-sizing:border-box}</style>
+<style>body{max-width:720px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:6px}button{width:auto}</style></head>
+<body>
+<h2>Customer Transactions</h2>
+<table id="txnTable">
+  <thead><tr><th>Customer ID</th><th>Customer Name</th><th>Transaction ID</th><th>Amount</th><th>Status</th></tr></thead>
+  <tbody id="txnBody"></tbody>
+</table>
+<button type="button" id="addTxnBtn">Add Transaction</button>
+<script>
+  const data = [
+    ['C101','Arun','T1001','5000','Success'],
+    ['C102','Priya','T1002','3000','Pending'],
+    ['C103','Kumar','T1003','7500','Success']
+  ];
+  function addRow(r) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = r.map(c => '<td>' + c + '</td>').join('');
+    document.getElementById('txnBody').appendChild(tr);
+  }
+  data.forEach(addRow);
+  document.getElementById('addTxnBtn').addEventListener('click', () => addRow(['C104','Divya','T1004','9200','Success']));
+</script>
+</body></html>

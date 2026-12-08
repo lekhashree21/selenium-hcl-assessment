@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Employee Management</title><style>body{font-family:Arial,sans-serif;max-width:480px;margin:50px auto}input,select,button{display:block;width:100%;margin:8px 0;padding:9px;box-sizing:border-box}</style>
+<style>body{max-width:640px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #999;padding:5px}</style></head>
+<body>
+<h2>Employee Management</h2>
+<input type="text" id="empName" placeholder="Employee name">
+<select id="empDept"><option>HR</option><option>IT</option><option>Finance</option></select>
+<input type="date" id="empDate">
+<button type="button" id="addEmpBtn">Add Employee</button>
+<table id="empTable"><thead><tr><th>Name</th><th>Department</th><th>Joining Date</th></tr></thead><tbody></tbody></table>
+<script>
+  document.getElementById('addEmpBtn').addEventListener('click', () => {
+    const n = document.getElementById('empName').value;
+    const d = document.getElementById('empDept').value;
+    const j = document.getElementById('empDate').value;
+    document.querySelector('#empTable tbody').innerHTML += '<tr><td>' + n + '</td><td>' + d + '</td><td>' + j + '</td></tr>';
+  });
+</script>
+</body></html>

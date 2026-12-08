@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Q6 Task 30: parallel data-driven execution. Run: mvn test -DsuiteFile=testng-q06-parallel.xml -->
+<suite name="Q6 Parallel Data Driven" parallel="methods" thread-count="3" data-provider-thread-count="3">
+  <listeners>
+    <listener class-name="com.lekhashree.selenium.listeners.SuiteListener"/>
+    <listener class-name="com.lekhashree.selenium.listeners.TestListener"/>
+  </listeners>
+  <test name="Parallel Login">
+    <classes><class name="com.lekhashree.selenium.q06_testng_datadriven.ParallelLoginTest"/></classes>
+  </test>
+</suite>

@@ -1,0 +1,18 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Q10 Task 50: risk-based test prioritisation (IMethodInterceptor reads ai/test-history.csv).
+     Run: mvn test -DsuiteFile=testng-q10-ai.xml   (add -Dai.prune.below=0.05 to skip very stable tests) -->
+<suite name="Q10 AI Optimised Suite">
+  <listeners>
+    <listener class-name="com.lekhashree.selenium.listeners.SuiteListener"/>
+    <listener class-name="com.lekhashree.selenium.listeners.TestListener"/>
+    <listener class-name="com.lekhashree.selenium.ai.PrioritizingInterceptor"/>
+  </listeners>
+  <test name="AI Prioritised Regression">
+    <classes>
+      <class name="com.lekhashree.selenium.q03_windows_frames_alerts.WindowFrameAlertTest"/>
+      <class name="com.lekhashree.selenium.q05_web_tables.WebTableTest"/>
+      <class name="com.lekhashree.selenium.q02_waits.WaitMechanismTest"/>
+      <class name="com.lekhashree.selenium.q01_locators.DynamicLocatorTest"/>
+    </classes>
+  </test>
+</suite>

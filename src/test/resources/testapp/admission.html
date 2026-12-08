@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>College Admission Portal</title><style>body{font-family:Arial,sans-serif;max-width:480px;margin:50px auto}input,select,button{display:block;width:100%;margin:8px 0;padding:9px;box-sizing:border-box}</style>
+<style>.row label{margin-right:12px}input[type=radio],input[type=checkbox]{display:inline-block;width:auto;margin:4px}</style></head>
+<body>
+<h2>Student Registration</h2>
+<input type="text" id="studentName" placeholder="Student Name">
+
+<div class="row" id="genderGroup"><b>Gender:</b>
+  <label><input type="radio" name="gender" id="genderMale" value="Male">Male</label>
+  <label><input type="radio" name="gender" id="genderFemale" value="Female">Female</label>
+  <label><input type="radio" name="gender" id="genderOther" value="Other">Other</label>
+</div>
+
+<label for="department">Department</label>
+<select id="department"><option>Loading...</option></select>
+
+<div class="row"><b>Skills</b> (enabled after choosing a department):<br>
+  <label><input type="checkbox" name="skill" id="skillJava" value="Java" data-dept="CSE" disabled>Java</label>
+  <label><input type="checkbox" name="skill" id="skillPython" value="Python" data-dept="CSE,ECE" disabled>Python</label>
+  <label><input type="checkbox" name="skill" id="skillVlsi" value="VLSI" data-dept="ECE" disabled>VLSI</label>
+  <label><input type="checkbox" name="skill" id="skillEmbedded" value="Embedded C" data-dept="ECE" disabled>Embedded C</label>
+</div>
+
+<label for="languages">Languages known (multi-select)</label>
+<select id="languages" multiple size="4">
+  <option>English</option><option>Tamil</option><option>Hindi</option><option>Telugu</option>
+</select>
+
+<label for="certificate">Upload Certificate</label>
+<input type="file" id="certificate">
+<div id="fileName"></div>
+
+<button type="button" id="submitBtn">Submit</button>
+<div id="result" style="color:green;font-weight:bold;min-height:20px"></div>
+<div id="summary"></div>
+<script>
+  // Department list loads dynamically after 2 seconds
+  setTimeout(() => {
+    const dep = document.getElementById('department');
+    dep.innerHTML = '<option value="">-- Select --</option><option>CSE</option><option>ECE</option><option>MECH</option>';
+  }, 2000);
+
+  document.getElementById('department').addEventListener('change', e => {
+    document.querySelectorAll('input[name=skill]').forEach(cb => {
+      cb.checked = false;
+      cb.disabled = !cb.dataset.dept.split(',').includes(e.target.value);
+    });
+  });
+  document.getElementById('certificate').addEventListener('change', e => {
+    const f = e.target.files[0];
+    document.getElementById('fileName').innerText = f ? f.name : '';
+  });
+  document.getElementById('submitBtn').addEventListener('click', () => {
+    const name = document.getElementById('studentName').value.trim();
+    const g = document.querySelector('input[name=gender]:checked');
+    const dept = document.getElementById('department').value;
+    if (!name || !g || !dept) {
+      document.getElementById('result').style.color = 'red';
+      document.getElementById('result').innerText = 'Please fill all mandatory fields';
+      return;
+    }
+    const skills = [...document.querySelectorAll('input[name=skill]:checked')].map(c => c.value).join('|');
+    const langs = [...document.getElementById('languages').selectedOptions].map(o => o.value).join('|');
+    const file = document.getElementById('fileName').innerText;
+    document.getElementById('result').style.color = 'green';
+    document.getElementById('result').innerText = 'Registration successful for ' + name;
+    document.getElementById('summary').innerText =
+      'Gender=' + g.value + ';Dept=' + dept + ';Skills=' + skills + ';Languages=' + langs + ';File=' + file;
+  });
+</script>
+</body></html>

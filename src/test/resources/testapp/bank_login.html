@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Bank Login</title><style>body{font-family:Arial,sans-serif;max-width:480px;margin:50px auto}input,select,button{display:block;width:100%;margin:8px 0;padding:9px;box-sizing:border-box}</style></head>
+<body>
+<h2>Bank Login</h2>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button type="button" id="loginBtn">Login</button>
+<div id="message" style="font-weight:bold;min-height:22px"></div>
+<script>
+  const users = { admin: 'admin@123', student: 'pass@123', lekha: 'lekha@2026' };
+  document.getElementById('loginBtn').addEventListener('click', () => {
+    const u = document.getElementById('username').value;
+    const p = document.getElementById('password').value;
+    const msg = document.getElementById('message');
+    if (!u || !p) { msg.innerText = 'Username and password required'; }
+    else if (Object.prototype.hasOwnProperty.call(users, u) && users[u] === p) { msg.innerText = 'Welcome ' + u; }
+    else { msg.innerText = 'Invalid credentials'; }
+  });
+</script>
+</body></html>

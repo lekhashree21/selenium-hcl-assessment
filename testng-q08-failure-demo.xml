@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Q8: intentionally failing tests to produce screenshots, logs and the failure report.
+     Run: mvn test -DsuiteFile=testng-q08-failure-demo.xml   (build will show failures - that is expected) -->
+<suite name="Q8 Failure Demo">
+  <listeners>
+    <listener class-name="com.lekhashree.selenium.listeners.SuiteListener"/>
+    <listener class-name="com.lekhashree.selenium.listeners.TestListener"/>
+  </listeners>
+  <test name="Failure Demo">
+    <classes><class name="com.lekhashree.selenium.q08_failure_handling.FailureDemoTest"/></classes>
+  </test>
+</suite>

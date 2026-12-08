@@ -1,0 +1,12 @@
+username,password,expectedMessage
+admin,admin@123,Welcome admin
+student,pass@123,Welcome student
+lekha,lekha@2026,Welcome lekha
+admin,wrong,Invalid credentials
+student,,Username and password required
+,pass@123,Username and password required
+,,Username and password required
+unknown,unknown@1,Invalid credentials
+ADMIN,admin@123,Invalid credentials
+guest,guest@123,Invalid credentials
+' OR '1'='1,x,Invalid credentials

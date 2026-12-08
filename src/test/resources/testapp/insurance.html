@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>SafeLife Insurance</title><style>body{font-family:Arial,sans-serif;max-width:480px;margin:50px auto}input,select,button{display:block;width:100%;margin:8px 0;padding:9px;box-sizing:border-box}</style></head>
+<body>
+<div id="loginSection">
+  <h2>SafeLife Insurance Login</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button type="button" id="loginBtn">Login</button>
+</div>
+<div id="dashboard" style="display:none">
+  <h2>Dashboard</h2>
+  <button type="button" id="policyDetailsBtn">Policy Details</button>
+</div>
+<script>
+  document.getElementById('loginBtn').addEventListener('click', () => {
+    document.getElementById('loginSection').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+  });
+  document.getElementById('policyDetailsBtn').addEventListener('click', () => {
+    window.open('policy.html', '_blank');      // opens the child window
+  });
+</script>
+</body></html>

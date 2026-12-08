@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>SecureBank - Login</title><style>body{font-family:Arial,sans-serif;max-width:480px;margin:50px auto}input,select,button{display:block;width:100%;margin:8px 0;padding:9px;box-sizing:border-box}</style></head>
+<body>
+<h2>SecureBank Login</h2>
+<input type="text" id="username" placeholder="Customer ID">
+<input type="password" id="password" placeholder="Password">
+<button type="button" id="loginBtn">Login</button>
+<div id="container"></div>
+<script>
+  document.getElementById('loginBtn').addEventListener('click', () => {
+    const delay = 5000 + Math.floor(Math.random() * 5000);   // server delay: 5-10 s
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.id = 'accountBalance';
+      el.innerText = 'Balance: Rs. 52,340.75';
+      document.getElementById('container').appendChild(el);
+    }, delay);
+  });
+</script>
+</body></html>
